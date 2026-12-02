@@ -2063,7 +2063,7 @@ public sealed partial class MainWindow : Window
         WireText.PlaceholderText = L10n.T("加密后可查看", "Visible after sealing");
         OpenButton.Content = L10n.T("解封并还原", "Open & verify");
         TamperDemoButton.Content = L10n.T("篡改演示", "Tamper demo");
-        WrongTokenDemoButton.Content = L10n.T("错 token", "Wrong token");
+        WrongTokenDemoButton.Content = L10n.T("错误 token", "Wrong token");
         ManualOpenButton.Content = L10n.T("手动解封…", "Manual open…");
         ToolTipService.SetToolTip(TamperDemoButton, L10n.T("翻转密文第一个字符后用正确 token 解封：解析通过、认证失败（619）",
             "Change the first ciphertext character and open with the correct token: parsing succeeds, authentication fails (619)."));

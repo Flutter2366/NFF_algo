@@ -109,6 +109,25 @@ void Reveal(string id)
     throw new InvalidOperationException($"{id} did not fit in the viewport (control {Find(id)?.Current.BoundingRectangle}; viewport {Viewport().Current.BoundingRectangle}).");
 }
 
+void CheckEnvelopeActions()
+{
+    Reveal("OpenEnvelope");
+    Reveal("TamperDemo");
+    WaitFor("aligned envelope actions", () =>
+    {
+        Rect open = Find("OpenEnvelope")!.Current.BoundingRectangle;
+        Rect tamper = Find("TamperDemo")!.Current.BoundingRectangle;
+        Rect wrongToken = Find("WrongTokenDemo")!.Current.BoundingRectangle;
+        Rect manual = Find("ManualOpen")!.Current.BoundingRectangle;
+        return new[] { tamper, wrongToken, manual }.All(r => !r.IsEmpty && r.Width > 0 &&
+                   Math.Abs(r.Top - tamper.Top) <= 2 && Math.Abs(r.Height - tamper.Height) <= 2 &&
+                   Math.Abs(r.Width - tamper.Width) <= 2) &&
+               Math.Abs(open.Left - tamper.Left) <= 2 && Math.Abs(open.Right - manual.Right) <= 2 &&
+               tamper.Right < wrongToken.Left && wrongToken.Right < manual.Left &&
+               Math.Abs((wrongToken.Left - tamper.Right) - (manual.Left - wrongToken.Right)) <= 2;
+    });
+}
+
 Click("ResetAll");
 WaitFor("empty form", () => Text("InputA") == "" && Text("InputB") == "");
 Click("SealEnvelope");
@@ -203,6 +222,7 @@ WaitFor("replay finishes", () => Label("FlowPhaseText").Contains("重放") && La
 Console.WriteLine("PASS: replay animation replays the recorded seal steps.");
 
 // Failure showcases: tampered ciphertext and a wrong token both stop at authentication (619).
+CheckEnvelopeActions();
 Click("TamperDemo");
 WaitFor("tamper demo reaches auth failure", () =>
     Label("FlowPhaseText").Contains("认证失败") && Label("OpenGcmDetail").Contains("未输出明文") &&
@@ -291,6 +311,7 @@ try
     Click("SealEnvelope");
     WaitFor("long envelope", () => Text("EnvelopeWire").Length >= 7500);
     Reveal("EnvelopeWire");
+    CheckEnvelopeActions();
     Click("OpenEnvelope");
     WaitFor("restored long text", () => Text("RestoredA") == new string('密', 1500));
     Reveal("RestoredA");

@@ -12,7 +12,7 @@ NFF 是一个**离线** WinUI 3 教学演示：输入两段文本，查看明文
 
 - **算法流程图**：加密视图展示「明文 → UTF-8」与「临时 token → HKDF-SHA-256」两条支线汇入 AES-GCM；解封视图展示「解析信封 → 验证 tag 并解密 → 还原 UTF-8」，认证标签不通过不输出明文。节点显示真实测量耗时。
 - **信封解剖图**：内层 ASCII 按 16 / 40 偏移切分为 nonce、tag、密文；点击色块可查看该字段的内层 Base64、偏移区间、字节数、HEX 与 SHA-256 摘要。
-- **失败演示**：一键「篡改演示」（翻转密文首字符，解析通过但认证失败）与「错 token 演示」（换 token 解封原信封），直观呈现协议错误 619 与零明文输出。
+- **失败演示**：一键「篡改演示」（翻转密文首字符，解析通过但认证失败）与「错误 token」（换 token 解封原信封），直观呈现协议错误 619 与零明文输出。
 - **手动解封试验台**：粘贴任意信封 Base64 与自定义 token 文本，验证「换一个 token 就解不开」。
 - **信封 A / B**：同会话密钥、每封独立随机 Nonce；切换 A/B 时流程图数据与计时联动。
 - **场景化演示数据**：机场还原版（仿真）/ 日常玩玩版 / 接口载荷版（JSON）三类模板 + 随机填充。
@@ -67,14 +67,14 @@ dotnet run --project src/Envelope.Demo -c Release
 使用一个尚未生成发布产物的输出目录：
 
 ```powershell
-dotnet publish src/Envelope.Demo/Envelope.Demo.csproj -c Release -r win-x64 --self-contained true -p:DebugSymbols=false -p:DebugType=None -o dist/NFF-1.1.0-win-x64
-tar.exe -a -cf dist/NFF-1.1.0-win-x64.zip -C dist NFF-1.1.0-win-x64
+dotnet publish src/Envelope.Demo/Envelope.Demo.csproj -c Release -r win-x64 --self-contained true -p:DebugSymbols=false -p:DebugType=None -o dist/NFF-1.1.2-win-x64
+tar.exe -a -cf dist/NFF-1.1.2-win-x64.zip -C dist NFF-1.1.2-win-x64
 ```
 
 在交互式 Windows 桌面验证发布版（测试会填充演示输入并调整窗口大小，需要登录桌面会话，无法在无头 CI 中运行）：
 
 ```powershell
-dotnet run --project tests/Envelope.DesktopTests -c Release -- dist/NFF-1.1.0-win-x64/Envelope.Demo.exe
+dotnet run --project tests/Envelope.DesktopTests -c Release -- dist/NFF-1.1.2-win-x64/Envelope.Demo.exe
 ```
 
 ## 安全边界

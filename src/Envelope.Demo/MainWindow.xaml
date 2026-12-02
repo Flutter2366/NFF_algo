@@ -233,13 +233,31 @@
                                 <Button x:Name="OpenButton" Grid.Row="3" Click="Open_Click" Content="解封并还原" IsEnabled="False"
                                         HorizontalAlignment="Stretch" AutomationProperties.AutomationId="OpenEnvelope" />
                                 <Grid Grid.Row="4" ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                                    <Grid.Resources>
+                                        <Style x:Key="EnvelopeActionButton" TargetType="Button">
+                                            <Setter Property="HorizontalAlignment" Value="Stretch" />
+                                            <Setter Property="VerticalAlignment" Value="Stretch" />
+                                            <Setter Property="HorizontalContentAlignment" Value="Center" />
+                                            <Setter Property="Padding" Value="8,5" />
+                                            <Setter Property="ContentTemplate">
+                                                <Setter.Value>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding}" TextWrapping="Wrap" TextAlignment="Center" />
+                                                    </DataTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </Grid.Resources>
                                     <Button x:Name="TamperDemoButton" Grid.Column="0" Click="TamperDemo_Click" IsEnabled="False"
+                                            Style="{StaticResource EnvelopeActionButton}"
                                             Content="篡改演示" AutomationProperties.AutomationId="TamperDemo"
                                             ToolTipService.ToolTip="翻转密文第一个字符后用正确 token 解封：解析通过、认证失败（619）" />
                                     <Button x:Name="WrongTokenDemoButton" Grid.Column="1" Click="WrongTokenDemo_Click" IsEnabled="False"
-                                            Content="错 token" AutomationProperties.AutomationId="WrongTokenDemo"
-                                            ToolTipService.ToolTip="错 token 演示：用另一段 token 解封原信封，认证必然失败（619）" />
+                                            Style="{StaticResource EnvelopeActionButton}"
+                                            Content="错误 token" AutomationProperties.AutomationId="WrongTokenDemo"
+                                            ToolTipService.ToolTip="用另一段 token 解封原信封：认证失败（619）" />
                                     <Button x:Name="ManualOpenButton" Grid.Column="2" Click="ManualOpen_Click" IsEnabled="False"
+                                            Style="{StaticResource EnvelopeActionButton}"
                                             Content="手动解封…" AutomationProperties.AutomationId="ManualOpen"
                                             ToolTipService.ToolTip="粘贴任意信封与 token 文本，手动尝试解封" />
                                 </Grid>
