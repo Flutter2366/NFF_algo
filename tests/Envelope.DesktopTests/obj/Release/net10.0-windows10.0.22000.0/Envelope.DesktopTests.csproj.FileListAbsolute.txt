@@ -1,0 +1,34 @@
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.DesktopTests\bin\Release\net10.0-windows10.0.22000.0\Envelope.DesktopTests.exe
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.DesktopTests\bin\Release\net10.0-windows10.0.22000.0\Envelope.DesktopTests.deps.json
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.DesktopTests\bin\Release\net10.0-windows10.0.22000.0\Envelope.DesktopTests.runtimeconfig.json
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.DesktopTests\bin\Release\net10.0-windows10.0.22000.0\Envelope.DesktopTests.dll
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.DesktopTests\bin\Release\net10.0-windows10.0.22000.0\Envelope.DesktopTests.pdb
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.DesktopTests\bin\Release\net10.0-windows10.0.22000.0\Microsoft.Windows.SDK.NET.dll
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.DesktopTests\bin\Release\net10.0-windows10.0.22000.0\WinRT.Runtime.dll
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.DesktopTests\obj\Release\net10.0-windows10.0.22000.0\Envelope.DesktopTests.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.DesktopTests\obj\Release\net10.0-windows10.0.22000.0\Envelope.DesktopTests.AssemblyInfoInputs.cache
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.DesktopTests\obj\Release\net10.0-windows10.0.22000.0\Envelope.DesktopTests.AssemblyInfo.cs
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.DesktopTests\obj\Release\net10.0-windows10.0.22000.0\Envelope.DesktopTests.csproj.CoreCompileInputs.cache
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.DesktopTests\obj\Release\net10.0-windows10.0.22000.0\Envelope.F88E5D7F.Up2Date
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.DesktopTests\obj\Release\net10.0-windows10.0.22000.0\Envelope.DesktopTests.dll
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.DesktopTests\obj\Release\net10.0-windows10.0.22000.0\refint\Envelope.DesktopTests.dll
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.DesktopTests\obj\Release\net10.0-windows10.0.22000.0\Envelope.DesktopTests.pdb
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.DesktopTests\obj\Release\net10.0-windows10.0.22000.0\Envelope.DesktopTests.genruntimeconfig.cache
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.DesktopTests\obj\Release\net10.0-windows10.0.22000.0\ref\Envelope.DesktopTests.dll
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.DesktopTests\bin\Release\net10.0-windows10.0.22000.0\Envelope.DesktopTests.exe
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.DesktopTests\bin\Release\net10.0-windows10.0.22000.0\Envelope.DesktopTests.deps.json
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.DesktopTests\bin\Release\net10.0-windows10.0.22000.0\Envelope.DesktopTests.runtimeconfig.json
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.DesktopTests\bin\Release\net10.0-windows10.0.22000.0\Envelope.DesktopTests.dll
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.DesktopTests\bin\Release\net10.0-windows10.0.22000.0\Envelope.DesktopTests.pdb
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.DesktopTests\bin\Release\net10.0-windows10.0.22000.0\Microsoft.Windows.SDK.NET.dll
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.DesktopTests\bin\Release\net10.0-windows10.0.22000.0\WinRT.Runtime.dll
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.DesktopTests\obj\Release\net10.0-windows10.0.22000.0\Envelope.DesktopTests.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.DesktopTests\obj\Release\net10.0-windows10.0.22000.0\Envelope.DesktopTests.AssemblyInfoInputs.cache
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.DesktopTests\obj\Release\net10.0-windows10.0.22000.0\Envelope.DesktopTests.AssemblyInfo.cs
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.DesktopTests\obj\Release\net10.0-windows10.0.22000.0\Envelope.DesktopTests.csproj.CoreCompileInputs.cache
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.DesktopTests\obj\Release\net10.0-windows10.0.22000.0\Envelope.F88E5D7F.Up2Date
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.DesktopTests\obj\Release\net10.0-windows10.0.22000.0\Envelope.DesktopTests.dll
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.DesktopTests\obj\Release\net10.0-windows10.0.22000.0\refint\Envelope.DesktopTests.dll
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.DesktopTests\obj\Release\net10.0-windows10.0.22000.0\Envelope.DesktopTests.pdb
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.DesktopTests\obj\Release\net10.0-windows10.0.22000.0\Envelope.DesktopTests.genruntimeconfig.cache
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.DesktopTests\obj\Release\net10.0-windows10.0.22000.0\ref\Envelope.DesktopTests.dll
