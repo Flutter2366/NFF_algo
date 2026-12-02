@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Envelope.Core/Envelope.Core.csproj" />
+    <Project Path="src/Envelope.Demo/Envelope.Demo.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Envelope.Tests/Envelope.Tests.csproj" />
+    <Project Path="tests/Envelope.DesktopTests/Envelope.DesktopTests.csproj" />
+  </Folder>
+</Solution>
