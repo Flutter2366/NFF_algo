@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+**/__pycache__/
+/.zcode/
+/.vs/
+/dist/
+*.user
+*.suo
