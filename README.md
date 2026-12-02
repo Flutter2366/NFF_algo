@@ -107,8 +107,3 @@ NFF is an **offline** WinUI 3 teaching demo. Enter two messages and watch how th
 **Build & test**: .NET 10 SDK, then `dotnet build NFF.slnx -c Release` and `dotnet run --project tests/Envelope.Tests -c Release`.
 
 **Safety**: teaching demo only — no real subscriptions, services or credentials; the session token and derived key never leave process memory and are never displayed; tag mismatch aborts with no plaintext (protocol error 619).
-
-## 版本历史
-
-- **1.1.0** — 完整中英双语界面（含日志与诊断重渲染）；失败演示（篡改 / 错 token）；手动解封试验台；解剖图字段下钻；信封 A/B 联动流程图；窄窗紧凑流程摘要；重放动画；会话耗时统计；日志导出；应用图标（EXE / 窗口 / 任务栏）；文本框拖拽调高；关于对话框。
-- **1.0.0** — 初始版本：双支线算法流程图、信封解剖图、逐字节一致性校验、三档自适应布局、桌面 UIA 回归测试。
