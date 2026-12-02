@@ -176,7 +176,7 @@ public sealed class DemoEnvelope : IDisposable
         CryptographicOperations.ZeroMemory(token);
         try
         {
-            trace?.Invoke("会话", new("生成临时演示 token", "32 B 随机熵 · 仅保留在本地内存", Stopwatch.GetElapsedTime(start)));
+            trace?.Invoke("会话", new("生成临时演示 token", "32 B 随机熵 · 默认隐藏", Stopwatch.GetElapsedTime(start)));
             return new(ascii, EnvelopeCodec.Seal(a, ascii, step => trace?.Invoke("A", step)),
                 EnvelopeCodec.Seal(b, ascii, step => trace?.Invoke("B", step)));
         }
@@ -186,6 +186,8 @@ public sealed class DemoEnvelope : IDisposable
             throw;
         }
     }
+
+    public string GetDemoTokenText() => Encoding.ASCII.GetString(_token ?? throw new ObjectDisposedException(nameof(DemoEnvelope)));
 
     public (string A, string B) Open(Action<string, EnvelopeStep>? trace = null)
     {

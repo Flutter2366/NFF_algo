@@ -113,23 +113,45 @@ void CheckEnvelopeActions()
 {
     Reveal("OpenEnvelope");
     Reveal("TamperDemo");
-    WaitFor("aligned envelope actions", () =>
+    Reveal("ManualOpen");
+    WaitFor("separate manual open button below the aligned demo actions", () =>
     {
         Rect open = Find("OpenEnvelope")!.Current.BoundingRectangle;
         Rect tamper = Find("TamperDemo")!.Current.BoundingRectangle;
         Rect wrongToken = Find("WrongTokenDemo")!.Current.BoundingRectangle;
         Rect manual = Find("ManualOpen")!.Current.BoundingRectangle;
-        return new[] { tamper, wrongToken, manual }.All(r => !r.IsEmpty && r.Width > 0 &&
-                   Math.Abs(r.Top - tamper.Top) <= 2 && Math.Abs(r.Height - tamper.Height) <= 2 &&
-                   Math.Abs(r.Width - tamper.Width) <= 2) &&
-               Math.Abs(open.Left - tamper.Left) <= 2 && Math.Abs(open.Right - manual.Right) <= 2 &&
-               tamper.Right < wrongToken.Left && wrongToken.Right < manual.Left &&
-               Math.Abs((wrongToken.Left - tamper.Right) - (manual.Left - wrongToken.Right)) <= 2;
+        return tamper.Width > 0 && wrongToken.Width > 0 && manual.Width > 0 &&
+               Math.Abs(tamper.Top - wrongToken.Top) <= 2 && Math.Abs(tamper.Height - wrongToken.Height) <= 2 &&
+               Math.Abs(tamper.Width - wrongToken.Width) <= 2 && tamper.Right < wrongToken.Left &&
+               Math.Abs(open.Left - tamper.Left) <= 2 && Math.Abs(open.Right - wrongToken.Right) <= 2 &&
+               Math.Abs(open.Left - manual.Left) <= 2 && Math.Abs(open.Right - manual.Right) <= 2 &&
+               manual.Top > Math.Max(tamper.Bottom, wrongToken.Bottom);
     });
 }
 
+void CloseManualDialog()
+{
+    var close = Find("ManualDialog")!.FindFirst(TreeScope.Descendants,
+        new PropertyCondition(AutomationElement.NameProperty, "关闭"))
+        ?? throw new InvalidOperationException("Manual dialog has no close button named '关闭'.");
+    ((InvokePattern)close.GetCurrentPattern(InvokePattern.Pattern)).Invoke();
+    WaitFor("manual dialog closed", () => Find("ManualWire") is null);
+}
+
+bool DemoTokenIsHidden() => Label("ToggleDemoToken") == "显示 token" && Text("DemoToken") == "" &&
+    Find("CopyDemoToken") is not { Current.IsOffscreen: false };
+
 Click("ResetAll");
-WaitFor("empty form", () => Text("InputA") == "" && Text("InputB") == "");
+WaitFor("empty form and unavailable demo token", () => Text("InputA") == "" && Text("InputB") == "" &&
+    DemoTokenIsHidden() && Find("ToggleDemoToken")?.Current.IsEnabled == false);
+CheckEnvelopeActions();
+WaitFor("manual open is the only available open action without a generated envelope", () =>
+    Label("ManualOpen") == "手动解封" && Find("ManualOpen")?.Current.IsEnabled == true &&
+    Find("OpenEnvelope")?.Current.IsEnabled == false);
+Click("ManualOpen");
+WaitFor("manual dialog opens before sealing", () => Find("ManualWire") is not null && Find("ManualToken") is not null);
+CloseManualDialog();
+Console.WriteLine("PASS: manual open is a separate full-width button and opens the dialog before sealing.");
 Click("SealEnvelope");
 WaitFor("empty-input rejection", () => Text("ExecutionLog").Contains("615"));
 Click("ClearLog");
@@ -194,7 +216,20 @@ WaitFor("anatomy nonce drill-down", () => Label("AnatomyFieldDetail").Contains("
 Click("AnatomyField2");
 WaitFor("anatomy ciphertext drill-down", () => Label("AnatomyFieldDetail").Contains("SHA-256"));
 
-// Envelope A/B selection drives the flow numbers with the real recorded measurements.
+// A/B selection changes the wire and its measurements, but both use the same demo token.
+WaitFor("generated token is hidden by default", () => DemoTokenIsHidden() && Find("ToggleDemoToken")?.Current.IsEnabled == true);
+Click("ToggleDemoToken");
+WaitFor("read-only demo token can be copied", () =>
+    Regex.IsMatch(Text("DemoToken"), "^[0-9a-f]{64}$") && Label("ToggleDemoToken") == "隐藏 token" &&
+    Find("CopyDemoToken")?.Current.IsEnabled == true &&
+    Find("DemoToken")?.GetCurrentPattern(ValuePattern.Pattern) is ValuePattern value && value.Current.IsReadOnly);
+string demoToken = Text("DemoToken");
+Reveal("CopyDemoToken");
+Click("ToggleDemoToken");
+WaitFor("hiding clears the visible token", DemoTokenIsHidden);
+Click("ToggleDemoToken");
+WaitFor("revealing again shows the same token", () => Text("DemoToken") == demoToken);
+Reveal("EnvelopeSelector");
 string wireA = Text("EnvelopeWire");
 string outerA = Label("SealOuterB64Detail");
 var envelopeSelector = Find("EnvelopeSelector") ?? throw new InvalidOperationException("Missing envelope selector.");
@@ -210,8 +245,9 @@ AutomationElement SelectEnvelope(string name)
     return item;
 }
 SelectEnvelope("信封 B");
-WaitFor("flow numbers follow envelope B", () =>
-    !Label("SealOuterB64Detail").Equals(outerA, StringComparison.Ordinal) && !Text("EnvelopeWire").Equals(wireA, StringComparison.Ordinal));
+WaitFor("flow numbers follow envelope B and token remains the same", () =>
+    !Label("SealOuterB64Detail").Equals(outerA, StringComparison.Ordinal) &&
+    !Text("EnvelopeWire").Equals(wireA, StringComparison.Ordinal) && Text("DemoToken") == demoToken);
 SelectEnvelope("信封 A");
 WaitFor("flow numbers follow envelope A again", () => Label("SealOuterB64Detail").Equals(outerA, StringComparison.Ordinal));
 Console.WriteLine("PASS: anatomy drill-down shows field offsets/digests; envelope A/B selection drives the flow numbers.");
@@ -232,21 +268,23 @@ WaitFor("wrong-token demo reaches auth failure", () =>
     Label("FlowPhaseText").Contains("认证失败") && Text("ExecutionLog").Contains("619"));
 Console.WriteLine("PASS: tamper and wrong-token demos show authentication failure 619 without plaintext.");
 
-// Manual open lab: a different token must fail on the pasted envelope.
+// Manual open accepts the revealed token and rejects it after a single character changes.
 Click("ManualOpen");
 WaitFor("manual dialog opens", () => Find("ManualWire") is not null);
-((ValuePattern)Find("ManualWire")!.GetCurrentPattern(ValuePattern.Pattern)).SetValue(Text("EnvelopeWire"));
-((ValuePattern)Find("ManualToken")!.GetCurrentPattern(ValuePattern.Pattern)).SetValue("definitely-a-different-token");
+((ValuePattern)Find("ManualWire")!.GetCurrentPattern(ValuePattern.Pattern)).SetValue(wireA);
+var manualToken = (ValuePattern)Find("ManualToken")!.GetCurrentPattern(ValuePattern.Pattern);
+manualToken.SetValue(demoToken);
 Click("ManualTry");
-WaitFor("manual open fails as expected", () =>
-    window.FindAll(TreeScope.Descendants, Condition.TrueCondition).Cast<AutomationElement>()
-        .Any(el => el.Current.Name.Contains("解封失败")));
-var manualCloseButton = window.FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Button))
-    .Cast<AutomationElement>().FirstOrDefault(el => SafeName(el) == "关闭")
-    ?? throw new InvalidOperationException("Manual dialog has no close button named '关闭'.");
-((InvokePattern)manualCloseButton.GetCurrentPattern(InvokePattern.Pattern)).Invoke();
-WaitFor("manual dialog closed", () => Find("ManualWire") is null);
-Console.WriteLine("PASS: manual open lab rejects a mismatching token.");
+WaitFor("manual open restores with the current token", () =>
+    PageText().Contains("解封成功 · 认证标签有效") && PageText().Contains("entry_host:"));
+manualToken.SetValue((demoToken[0] == '0' ? '1' : '0') + demoToken[1..]);
+Click("ManualTry");
+WaitFor("manual open rejects one changed character", () =>
+    PageText().Contains("解封失败") && !PageText().Contains("解封成功 · 认证标签有效"));
+CloseManualDialog();
+if (Text("ExecutionLog").Contains(demoToken, StringComparison.Ordinal))
+    throw new InvalidOperationException("The demo token was written to the log.");
+Console.WriteLine("PASS: hidden/read-only token shared by A/B; original token opens the wire, one changed character fails; token not logged.");
 
 // Session timing stats collect real measurements per step.
 var statsExpander = Find("TimingStatsExpander") ?? throw new InvalidOperationException("Missing timing stats expander.");
@@ -308,8 +346,14 @@ try
         Desktop.ShowWindow(hwnd, Desktop.SW_RESTORE);
     Reveal("InputA");
     ((ValuePattern)Find("InputA")!.GetCurrentPattern(ValuePattern.Pattern)).SetValue(new string('密', 1500));
+    WaitFor("editing plaintext clears the revealed token", () => DemoTokenIsHidden() && Find("ToggleDemoToken")?.Current.IsEnabled == false);
     Click("SealEnvelope");
-    WaitFor("long envelope", () => Text("EnvelopeWire").Length >= 7500);
+    WaitFor("long envelope with new token hidden", () => Text("EnvelopeWire").Length >= 7500 && DemoTokenIsHidden());
+    Click("ToggleDemoToken");
+    WaitFor("re-sealing creates a different token", () => Regex.IsMatch(Text("DemoToken"), "^[0-9a-f]{64}$") && Text("DemoToken") != demoToken);
+    Reveal("CopyDemoToken");
+    Click("ToggleDemoToken");
+    WaitFor("new token hides on narrow window", DemoTokenIsHidden);
     Reveal("EnvelopeWire");
     CheckEnvelopeActions();
     Click("OpenEnvelope");

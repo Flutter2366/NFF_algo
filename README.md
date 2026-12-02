@@ -13,7 +13,7 @@ NFF 是一个**离线** WinUI 3 教学演示：输入两段文本，查看明文
 - **算法流程图**：加密视图展示「明文 → UTF-8」与「临时 token → HKDF-SHA-256」两条支线汇入 AES-GCM；解封视图展示「解析信封 → 验证 tag 并解密 → 还原 UTF-8」，认证标签不通过不输出明文。节点显示真实测量耗时。
 - **信封解剖图**：内层 ASCII 按 16 / 40 偏移切分为 nonce、tag、密文；点击色块可查看该字段的内层 Base64、偏移区间、字节数、HEX 与 SHA-256 摘要。
 - **失败演示**：一键「篡改演示」（翻转密文首字符，解析通过但认证失败）与「错误 token」（换 token 解封原信封），直观呈现协议错误 619 与零明文输出。
-- **手动解封试验台**：粘贴任意信封 Base64 与自定义 token 文本，验证「换一个 token 就解不开」。
+- **手动解封试验台**：生成信封后，点「显示 token」查看并复制 A/B 共用的只读演示 token。把「完整信封」框里的单封 Base64 和对应 token 粘贴到「手动解封」，即可尝试还原；改动 token 后再试，认证会失败。
 - **信封 A / B**：同会话密钥、每封独立随机 Nonce；切换 A/B 时流程图数据与计时联动。
 - **场景化演示数据**：机场还原版（仿真）/ 日常玩玩版 / 接口载荷版（JSON）三类模板 + 随机填充。
 - **重放动画**：按上一次操作的真实计时重放流程节点点亮过程。
@@ -67,19 +67,19 @@ dotnet run --project src/Envelope.Demo -c Release
 使用一个尚未生成发布产物的输出目录：
 
 ```powershell
-dotnet publish src/Envelope.Demo/Envelope.Demo.csproj -c Release -r win-x64 --self-contained true -p:DebugSymbols=false -p:DebugType=None -o dist/NFF-1.1.2-win-x64
-tar.exe -a -cf dist/NFF-1.1.2-win-x64.zip -C dist NFF-1.1.2-win-x64
+dotnet publish src/Envelope.Demo/Envelope.Demo.csproj -c Release -r win-x64 --self-contained true -p:DebugSymbols=false -p:DebugType=None -o dist/NFF-1.2.0-win-x64
+& "$env:SystemRoot\System32\tar.exe" -cf dist/NFF-1.2.0-win-x64.zip --format=zip -C dist NFF-1.2.0-win-x64
 ```
 
 在交互式 Windows 桌面验证发布版（测试会填充演示输入并调整窗口大小，需要登录桌面会话，无法在无头 CI 中运行）：
 
 ```powershell
-dotnet run --project tests/Envelope.DesktopTests -c Release -- dist/NFF-1.1.2-win-x64/Envelope.Demo.exe
+dotnet run --project tests/Envelope.DesktopTests -c Release -- dist/NFF-1.2.0-win-x64/Envelope.Demo.exe
 ```
 
 ## 安全边界
 
-本项目仅用于教学演示：不接入真实订阅、生产服务或凭据；临时 token 与派生密钥只存在于当前进程内存，不会显示或保存；认证标签校验失败即拒绝（协议错误 619）且不输出明文。算法细节见应用内「为什么设计信息 A / B？」说明区。
+本项目仅用于教学演示，不接入真实订阅、生产服务或凭据。演示 token 默认隐藏，仅在用户主动复制时进入系统剪贴板；应用不保存 token，也不把它写入日志。派生密钥不显示、不保存。认证标签校验失败即拒绝（协议错误 619）且不输出明文。算法细节见应用内「为什么设计信息 A / B？」说明区。
 
 ## 许可证
 
@@ -96,7 +96,7 @@ NFF is an **offline** WinUI 3 teaching demo. Enter two messages and watch how th
 - Dual-branch algorithm flow (plaintext → UTF-8, token → HKDF-SHA-256) with real measured timings; a separate open view shows parse → verify tag & decrypt → decode, and never outputs plaintext when the tag fails.
 - Envelope anatomy with click-through per-field inner Base64, offsets, byte counts, HEX and SHA-256 digests.
 - Failure showcases: tampered ciphertext and wrong-token demos that end in protocol error 619 with zero plaintext output.
-- Manual open lab: paste any envelope and token to prove a different token cannot open it.
+- Manual open lab: use **Show token** after sealing, then paste the read-only demo token and one envelope from the wire box. Change the token to see authentication fail.
 - Envelopes A/B share one session key but always use fresh random nonces; the flow diagram follows the selected envelope.
 - Three demo presets (airport-style / casual / API payload) with random fill.
 - Replay animation, session timing stats, log export, resizable text boxes, adaptive three/two/one-column layout.
@@ -106,4 +106,4 @@ NFF is an **offline** WinUI 3 teaching demo. Enter two messages and watch how th
 
 **Build & test**: .NET 10 SDK, then `dotnet build NFF.slnx -c Release` and `dotnet run --project tests/Envelope.Tests -c Release`.
 
-**Safety**: teaching demo only — no real subscriptions, services or credentials; the session token and derived key never leave process memory and are never displayed; tag mismatch aborts with no plaintext (protocol error 619).
+**Safety**: offline teaching demo only, with no real subscriptions, services or credentials. The demo token is hidden by default and goes to the system clipboard only when copied. The app does not save or log the token, or display or save the derived key. A tag mismatch aborts with no plaintext (protocol error 619).

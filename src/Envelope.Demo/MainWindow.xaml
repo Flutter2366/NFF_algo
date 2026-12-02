@@ -198,7 +198,7 @@
                         </Border>
 
                         <Border x:Name="EnvelopeCard" Grid.Row="1" Style="{StaticResource Card}">
-                            <Grid RowDefinitions="Auto,Auto,*,Auto,Auto" RowSpacing="11">
+                            <Grid RowDefinitions="Auto,Auto,*,Auto,Auto,Auto" RowSpacing="11">
                                 <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
                                     <FontIcon Glyph="&#xE715;" Style="{StaticResource StepIcon}" />
                                     <StackPanel Grid.Column="1" Spacing="2">
@@ -226,13 +226,24 @@
                                                     Background="{ThemeResource ControlStrongStrokeColorDefaultBrush}" Opacity="0.45" />
                                         </Border>
                                     </StackPanel>
+                                    <StackPanel Spacing="6">
+                                        <Button x:Name="ToggleTokenButton" Content="显示 token" Click="ToggleToken_Click" IsEnabled="False"
+                                                AutomationProperties.AutomationId="ToggleDemoToken" />
+                                        <Grid x:Name="TokenDetails" Visibility="Collapsed" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                            <TextBox x:Name="DemoTokenText" Header="A/B 共用 · 只读" IsReadOnly="True" MinWidth="0"
+                                                     FontFamily="Cascadia Mono, Consolas" TextWrapping="Wrap"
+                                                     AutomationProperties.Name="当前演示 token" AutomationProperties.AutomationId="DemoToken" />
+                                            <Button x:Name="CopyTokenButton" Grid.Column="1" Content="复制 token" Click="CopyToken_Click"
+                                                    VerticalAlignment="Bottom" AutomationProperties.AutomationId="CopyDemoToken" />
+                                        </Grid>
+                                    </StackPanel>
                                     <StackPanel x:Name="AnatomyHost" Spacing="7">
                                         <TextBlock Text="加密后可在这里看到信封的三层结构。" Style="{StaticResource Caption}" FontSize="12" />
                                     </StackPanel>
                                 </StackPanel>
                                 <Button x:Name="OpenButton" Grid.Row="3" Click="Open_Click" Content="解封并还原" IsEnabled="False"
                                         HorizontalAlignment="Stretch" AutomationProperties.AutomationId="OpenEnvelope" />
-                                <Grid Grid.Row="4" ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                                <Grid Grid.Row="4" ColumnDefinitions="*,*" ColumnSpacing="8">
                                     <Grid.Resources>
                                         <Style x:Key="EnvelopeActionButton" TargetType="Button">
                                             <Setter Property="HorizontalAlignment" Value="Stretch" />
@@ -256,11 +267,20 @@
                                             Style="{StaticResource EnvelopeActionButton}"
                                             Content="错误 token" AutomationProperties.AutomationId="WrongTokenDemo"
                                             ToolTipService.ToolTip="用另一段 token 解封原信封：认证失败（619）" />
-                                    <Button x:Name="ManualOpenButton" Grid.Column="2" Click="ManualOpen_Click" IsEnabled="False"
-                                            Style="{StaticResource EnvelopeActionButton}"
-                                            Content="手动解封…" AutomationProperties.AutomationId="ManualOpen"
-                                            ToolTipService.ToolTip="粘贴任意信封与 token 文本，手动尝试解封" />
                                 </Grid>
+                                <Button x:Name="ManualOpenButton" Grid.Row="5" Click="ManualOpen_Click"
+                                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="12,8"
+                                        AutomationProperties.AutomationId="ManualOpen" AutomationProperties.Name="手动解封"
+                                        AutomationProperties.HelpText="粘贴信封和 token">
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                        <FontIcon Glyph="&#xE785;" Style="{StaticResource StepIcon}" VerticalAlignment="Center" />
+                                        <StackPanel Grid.Column="1" Spacing="2">
+                                            <TextBlock x:Name="ManualOpenLabel" Text="手动解封" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                            <TextBlock x:Name="ManualOpenDescription" Text="粘贴信封和 token" Style="{StaticResource Caption}" />
+                                        </StackPanel>
+                                        <FontIcon Grid.Column="2" Glyph="&#xE76C;" FontSize="12" VerticalAlignment="Center" />
+                                    </Grid>
+                                </Button>
                             </Grid>
                         </Border>
 

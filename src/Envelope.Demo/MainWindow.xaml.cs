@@ -264,7 +264,7 @@ public sealed partial class MainWindow : Window
             "SealUtf8Node", "SealUtf8Detail");
         _sealToken = CreateFlowNode(
             L10n.T("临时 token", "Temporary token"),
-            L10n.T("会话级随机熵 · 32 B → 64 B hex · 不展示值", "Session entropy · 32 B → 64 hex chars · never shown"),
+            L10n.T("会话级随机熵 · 32 B → 64 B hex · 流程图不展示值", "Session entropy · 32 B → 64 hex chars · value omitted here"),
             "SealTokenNode", "SealTokenDetail");
         _sealHkdf = CreateFlowNode(
             L10n.T("HKDF-SHA-256", "HKDF-SHA-256"),
@@ -766,7 +766,7 @@ public sealed partial class MainWindow : Window
                 break;
             case "HKDF-SHA-256 派生":
                 if (finalize)
-                    _openToken.Mark(new("会话内存 · 不展示值", "session memory · never shown"), showDuration: false);
+                    _openToken.Mark(new("会话内存 · 流程图不展示值", "session memory · value omitted here"), showDuration: false);
                 else
                     _openToken.MarkRunning();
                 MarkNode(_openHkdf, details, duration, finalize);
@@ -803,7 +803,7 @@ public sealed partial class MainWindow : Window
         ResetSealFlow();
         _sealPlain.Mark(CharacterCount(source == "B" ? _lastPlainB.Length : _lastPlainA.Length));
         if (_sealTokenStep is { } tokenStep)
-            _sealToken.Mark(new("32 B 随机熵 · 不展示值", "32 B random entropy · never shown"), tokenStep.Duration);
+            _sealToken.Mark(new("32 B 随机熵 · 流程图不展示值", "32 B random entropy · value omitted here"), tokenStep.Duration);
         if (_sealSteps.TryGetValue(source, out var steps))
             foreach (var (name, details, duration) in steps)
                 ApplySealStepNode(name, details, duration);
@@ -818,7 +818,7 @@ public sealed partial class MainWindow : Window
     private void ApplyOpenFlowToNodes(string source)
     {
         ResetOpenFlow();
-        _openToken.Mark(new("会话内存 · 不展示值", "session memory · never shown"), showDuration: false);
+        _openToken.Mark(new("会话内存 · 流程图不展示值", "session memory · value omitted here"), showDuration: false);
         if (_openSteps.TryGetValue(source, out var steps))
             foreach (var (name, details, duration) in steps)
                 ApplyOpenStepNode(name, details, duration);
@@ -902,7 +902,7 @@ public sealed partial class MainWindow : Window
         else
         {
             ResetOpenFlow();
-            _openToken.Mark(new("会话内存 · 不展示值", "session memory · never shown"), showDuration: false);
+            _openToken.Mark(new("会话内存 · 流程图不展示值", "session memory · value omitted here"), showDuration: false);
         }
         SetPhase(new("重放中…", "Replaying…"));
         try
@@ -1559,12 +1559,14 @@ public sealed partial class MainWindow : Window
             TextWrapping = TextWrapping.Wrap,
             Height = 130,
             FontFamily = MonoFont,
-            PlaceholderText = L10n.T("粘贴完整信封 Base64（可从「完整信封」框复制）", "Paste a full envelope Base64 (copy it from the wire box)")
+            Header = L10n.T("完整信封（Base64）", "Full envelope (Base64)"),
+            PlaceholderText = L10n.T("粘贴单封 Base64", "Paste a single Base64 envelope")
         };
         AutomationProperties.SetAutomationId(wireBox, "ManualWire");
         var tokenBox = new TextBox
         {
-            PlaceholderText = L10n.T("输入任意 token 文本（按 UTF-8 编码后尝试解封）", "Any token text (encoded as UTF-8 before decrypting)"),
+            Header = L10n.T("封装时使用的 token", "Token used to seal the envelope"),
+            PlaceholderText = L10n.T("粘贴 token 原文，大小写和空格须一致", "Paste the original token, preserving case and spaces"),
             FontFamily = MonoFont
         };
         AutomationProperties.SetAutomationId(tokenBox, "ManualToken");
@@ -1617,11 +1619,11 @@ public sealed partial class MainWindow : Window
             }
         };
 
-        var panel = new StackPanel { Spacing = 8, MinWidth = 480, MaxWidth = 620 };
+        var panel = new StackPanel { Spacing = 8, MaxWidth = 620 };
         panel.Children.Add(new TextBlock
         {
-            Text = L10n.T("用于验证「换一个 token 就解不开」：token 文本按 UTF-8 编码为字节后走 HKDF；与封装时不一致则认证必然失败。",
-                          "Proves that a different token cannot open the envelope: the token text is UTF-8 encoded and fed through HKDF; any mismatch fails authentication."),
+            Text = L10n.T("试工作台示例：从「完整信封」框复制当前单封 Base64，再点「显示 token」并复制。请勿粘贴「复制两封」产生的合并文本。",
+                          "To try a workbench example, copy one envelope from the wire box, then use Show token to copy its token. Do not paste the combined text from Copy both."),
             Style = (Style)Application.Current.Resources["Caption"],
             TextWrapping = TextWrapping.Wrap
         });
@@ -1657,10 +1659,13 @@ public sealed partial class MainWindow : Window
         UpdateEnvelopeButtons();
     }
 
-    private void UpdateEnvelopeButtons() =>
+    private void UpdateEnvelopeButtons()
+    {
         OpenButton.IsEnabled = CopyWireButton.IsEnabled = EnvelopeSelector.IsEnabled =
-        TamperDemoButton.IsEnabled = WrongTokenDemoButton.IsEnabled = ManualOpenButton.IsEnabled =
-            !_busy && _envelope is not null;
+        TamperDemoButton.IsEnabled = WrongTokenDemoButton.IsEnabled = !_busy && _envelope is not null;
+        ManualOpenButton.IsEnabled = !_busy;
+        ToggleTokenButton.IsEnabled = CopyTokenButton.IsEnabled = !_busy && _envelope is not null;
+    }
 
     private void ShowStatus(InfoBarSeverity severity, LocalText title, LocalText message = default)
     {
@@ -1693,8 +1698,26 @@ public sealed partial class MainWindow : Window
         RefreshFlowForSelection();
     }
 
+    private void ToggleToken_Click(object sender, RoutedEventArgs e) =>
+        SetDemoTokenVisible(TokenDetails.Visibility != Visibility.Visible);
+
+    private void SetDemoTokenVisible(bool visible)
+    {
+        DemoTokenText.Text = visible ? _envelope?.GetDemoTokenText() ?? "" : "";
+        TokenDetails.Visibility = DemoTokenText.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+        RelabelDemoTokenToggle();
+    }
+
+    private void RelabelDemoTokenToggle() => ToggleTokenButton.Content = TokenDetails.Visibility == Visibility.Visible
+        ? L10n.T("隐藏 token", "Hide token")
+        : L10n.T("显示 token", "Show token");
+
+    private void CopyToken_Click(object sender, RoutedEventArgs e) =>
+        Copy(DemoTokenText.Text, new("已复制当前演示 token。", "Copied the current demo token."));
+
     private void DropEnvelope()
     {
+        SetDemoTokenVisible(false);
         _envelope?.Dispose();
         _envelope = null;
         OutputA.Text = OutputB.Text = "";
@@ -1818,7 +1841,7 @@ public sealed partial class MainWindow : Window
         if (forSeal && source == "会话")
         {
             _sealTokenStep = (step.Details, step.Duration);
-            _sealToken.Mark(new("32 B 随机熵 · 不展示值", "32 B random entropy · never shown"), step.Duration);
+            _sealToken.Mark(new("32 B 随机熵 · 流程图不展示值", "32 B random entropy · value omitted here"), step.Duration);
             _lastReplaySteps ??= [];
             if (!_lastReplaySteps.Any(s => s.Source == "会话"))
                 _lastReplaySteps.Add(("会话", "生成临时演示 token", step.Details, step.Duration));
@@ -1968,8 +1991,8 @@ public sealed partial class MainWindow : Window
                 "• Wire format: Base64-encode the nonce, tag and ciphertext separately, concatenate, then Base64-encode again. Base64 is not encryption.\n" +
                 "• Safety: tag mismatch aborts (619) with no plaintext output. The codec zeroes its key and plaintext byte buffers after use.");
             note.Text = L10n.T(
-                "本项目仅用于教学演示，不接入任何真实订阅、生产服务或凭据；临时 token 与派生密钥只存在于当前进程内存，不会显示或保存。界面中的域名、IP、UUID 均为随机生成的虚构示例数据。",
-                "Teaching demo only: no real subscriptions, production services or credentials; the temporary token and derived key live only in this process and are never shown or saved. Domains, IPs and UUIDs in the UI are random fictional sample data.");
+                "本项目仅用于离线教学，不接入真实服务或凭据。演示 token 默认隐藏，可按需复制到系统剪贴板，应用不会保存或记录它；派生密钥不显示、不保存。域名、IP、UUID 均为虚构示例。",
+                "Offline teaching demo only, with no real services or credentials. The demo token is hidden by default and can be copied to the system clipboard; the app does not save or log it. The derived key is never shown or saved. Domains, IPs and UUIDs are fictional samples.");
             langButton.Content = L10n.T("Switch to English", "切换到中文");
         }
 
@@ -2059,18 +2082,23 @@ public sealed partial class MainWindow : Window
         EnvelopeTitle.Text = L10n.T("数字信封", "Digital envelope");
         EnvelopeCaption.Text = L10n.T("步骤 2 · 查看原格式与结构", "Step 2 · inspect format & structure");
         CopyWireButton.Content = L10n.T("复制两封", "Copy both");
+        RelabelDemoTokenToggle();
+        CopyTokenButton.Content = L10n.T("复制 token", "Copy token");
+        DemoTokenText.Header = L10n.T("A/B 共用 · 只读", "Shared by A/B · read-only");
+        AutomationProperties.SetName(DemoTokenText, L10n.T("当前演示 token", "Current demo token"));
         WireText.Header = L10n.T("完整信封 · Base64", "Full envelope · Base64");
         WireText.PlaceholderText = L10n.T("加密后可查看", "Visible after sealing");
         OpenButton.Content = L10n.T("解封并还原", "Open & verify");
         TamperDemoButton.Content = L10n.T("篡改演示", "Tamper demo");
         WrongTokenDemoButton.Content = L10n.T("错误 token", "Wrong token");
-        ManualOpenButton.Content = L10n.T("手动解封…", "Manual open…");
+        ManualOpenLabel.Text = L10n.T("手动解封", "Manual open");
+        ManualOpenDescription.Text = L10n.T("粘贴信封和 token", "Paste an envelope and token");
+        AutomationProperties.SetName(ManualOpenButton, ManualOpenLabel.Text);
+        AutomationProperties.SetHelpText(ManualOpenButton, ManualOpenDescription.Text);
         ToolTipService.SetToolTip(TamperDemoButton, L10n.T("翻转密文第一个字符后用正确 token 解封：解析通过、认证失败（619）",
             "Change the first ciphertext character and open with the correct token: parsing succeeds, authentication fails (619)."));
         ToolTipService.SetToolTip(WrongTokenDemoButton, L10n.T("用另一段 token 解封原信封：认证失败（619）",
             "Open the original envelope with a different token: authentication fails (619)."));
-        ToolTipService.SetToolTip(ManualOpenButton, L10n.T("粘贴任意信封与 token 文本，手动尝试解封",
-            "Paste an envelope and a token to try opening it manually."));
 
         ResultTitle.Text = L10n.T("还原与校验", "Restore & verify");
         ResultCaption.Text = L10n.T("步骤 3 · 确认明文一致", "Step 3 · confirm the plaintext matches");
@@ -2094,7 +2122,7 @@ public sealed partial class MainWindow : Window
             L10n.T("字符 → 字节序列，中文 3 B/字 · Emoji 4 B/字", "chars → bytes; CJK 3 B/char · emoji 4 B/char"));
         _sealToken.SetLabels(
             L10n.T("临时 token", "Temporary token"),
-            L10n.T("会话级随机熵 · 32 B → 64 B hex · 不展示值", "Session entropy · 32 B → 64 hex chars · never shown"));
+            L10n.T("会话级随机熵 · 32 B → 64 B hex · 流程图不展示值", "Session entropy · 32 B → 64 hex chars · value omitted here"));
         _sealHkdf.SetLabels(
             L10n.T("HKDF-SHA-256", "HKDF-SHA-256"),
             L10n.T("RFC 5869 · salt=∅ · info=entry-response → 32 B 密钥", "RFC 5869 · salt=∅ · info=entry-response → 32 B key"));

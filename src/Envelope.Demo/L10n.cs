@@ -40,7 +40,7 @@ internal static class L10n
     });
 
     public static Text TraceDetails(string details) => new(details, details
-        .Replace("仅保留在本地内存", "kept in local memory only", StringComparison.Ordinal)
+        .Replace("默认隐藏", "hidden by default", StringComparison.Ordinal)
         .Replace("随机熵", "random entropy", StringComparison.Ordinal)
         .Replace("字节", "bytes", StringComparison.Ordinal)
         .Replace("密文", "ciphertext", StringComparison.Ordinal)
