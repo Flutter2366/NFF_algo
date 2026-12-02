@@ -24,7 +24,7 @@ NFF 是一个**离线** WinUI 3 教学演示：输入两段文本，查看明文
 
 ## 直接运行
 
-需要 **Windows 11 x64**。下载发布 ZIP（约 85 MiB）后**完整解压**，进入文件夹双击 `Envelope.Demo.exe`。包内自带 .NET 10 与 Windows App SDK 运行时，不需要安装开发工具或 MSIX；EXE 需要同目录下的其他文件，请勿单独移动。
+需要 **Windows 11 x64**。[下载最新版 ZIP](https://github.com/Flutter2366/NFF_algo/releases/latest)（约 85 MiB）后**完整解压**，进入文件夹双击 `Envelope.Demo.exe`。包内自带 .NET 10 与 Windows App SDK 运行时，不需要安装开发工具或 MSIX；EXE 需要同目录下的其他文件，请勿单独移动。
 
 体积说明：采用自包含发布（WinUI 3 暂不支持裁剪或单文件），因此 ZIP 较大；代价是目标机器无需安装任何运行时。
 
@@ -89,7 +89,7 @@ dotnet run --project tests/Envelope.DesktopTests -c Release -- dist/NFF-1.1.0-wi
 
 ## English
 
-NFF is an **offline** WinUI 3 teaching demo. Enter two messages and watch how the plaintext and a temporary token merge into AES-256-GCM from two independent branches, get wrapped in double Base64, and verify byte-exact restoration after opening.
+NFF is an **offline** WinUI 3 teaching demo. Enter two messages and watch how the plaintext and a temporary token merge into AES-256-GCM from two independent branches, get wrapped in double Base64, and verify byte-exact restoration after opening. [Download the latest release](https://github.com/Flutter2366/NFF_algo/releases/latest).
 
 **Highlights**
 
