@@ -436,10 +436,10 @@ if (Viewport().Current.BoundingRectangle.Width * 96 / dpi >= 885)
 {
     WaitFor("three-column layout", () =>
     {
-        Rect a = Find("InputA")!.Current.BoundingRectangle;
-        Rect wire = Find("EnvelopeWire")!.Current.BoundingRectangle;
-        Rect restored = Find("RestoredA")!.Current.BoundingRectangle;
-        return a.Left < wire.Left && wire.Left < restored.Left;
+        if (Find("InputA") is not { } input || Find("EnvelopeWire") is not { } wire || Find("RestoredA") is not { } restored)
+            return false;
+        return input.Current.BoundingRectangle.Left < wire.Current.BoundingRectangle.Left &&
+            wire.Current.BoundingRectangle.Left < restored.Current.BoundingRectangle.Left;
     });
     Console.WriteLine("PASS: three cards share one row at the initial wide size.");
 }
