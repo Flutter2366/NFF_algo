@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "eEPGJ25FXi4=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Administrator\\Desktop\\fnf poc demo\\tests\\Envelope.DesktopTests\\Envelope.DesktopTests.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Administrator\\.nuget\\packages\\microsoft.windows.sdk.net.ref\\10.0.22000.57\\microsoft.windows.sdk.net.ref.10.0.22000.57.nupkg.sha512"
+  ],
+  "logs": []
+}

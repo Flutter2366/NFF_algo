@@ -1,0 +1,36 @@
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.Tests\bin\Release\net10.0\Envelope.Tests.exe
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.Tests\bin\Release\net10.0\Envelope.Tests.deps.json
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.Tests\bin\Release\net10.0\Envelope.Tests.runtimeconfig.json
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.Tests\bin\Release\net10.0\Envelope.Tests.dll
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.Tests\bin\Release\net10.0\Envelope.Tests.pdb
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.Tests\bin\Release\net10.0\Envelope.Core.dll
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.Tests\bin\Release\net10.0\Envelope.Core.pdb
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.Tests\obj\Release\net10.0\Envelope.Tests.csproj.AssemblyReference.cache
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.Tests\obj\Release\net10.0\Envelope.Tests.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.Tests\obj\Release\net10.0\Envelope.Tests.AssemblyInfoInputs.cache
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.Tests\obj\Release\net10.0\Envelope.Tests.AssemblyInfo.cs
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.Tests\obj\Release\net10.0\Envelope.Tests.csproj.CoreCompileInputs.cache
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.Tests\obj\Release\net10.0\Envelope.7259F245.Up2Date
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.Tests\obj\Release\net10.0\Envelope.Tests.dll
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.Tests\obj\Release\net10.0\refint\Envelope.Tests.dll
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.Tests\obj\Release\net10.0\Envelope.Tests.pdb
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.Tests\obj\Release\net10.0\Envelope.Tests.genruntimeconfig.cache
+C:\Users\Administrator\.zcode\workspace\draft-d079ede8-5d5f-4848-9ea1-0505f887094d\tests\Envelope.Tests\obj\Release\net10.0\ref\Envelope.Tests.dll
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.Tests\bin\Release\net10.0\Envelope.Tests.exe
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.Tests\bin\Release\net10.0\Envelope.Tests.deps.json
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.Tests\bin\Release\net10.0\Envelope.Tests.runtimeconfig.json
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.Tests\bin\Release\net10.0\Envelope.Tests.dll
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.Tests\bin\Release\net10.0\Envelope.Tests.pdb
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.Tests\bin\Release\net10.0\Envelope.Core.dll
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.Tests\bin\Release\net10.0\Envelope.Core.pdb
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.Tests\obj\Release\net10.0\Envelope.Tests.csproj.AssemblyReference.cache
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.Tests\obj\Release\net10.0\Envelope.Tests.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.Tests\obj\Release\net10.0\Envelope.Tests.AssemblyInfoInputs.cache
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.Tests\obj\Release\net10.0\Envelope.Tests.AssemblyInfo.cs
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.Tests\obj\Release\net10.0\Envelope.Tests.csproj.CoreCompileInputs.cache
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.Tests\obj\Release\net10.0\Envelope.7259F245.Up2Date
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.Tests\obj\Release\net10.0\Envelope.Tests.dll
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.Tests\obj\Release\net10.0\refint\Envelope.Tests.dll
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.Tests\obj\Release\net10.0\Envelope.Tests.pdb
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.Tests\obj\Release\net10.0\Envelope.Tests.genruntimeconfig.cache
+C:\Users\Administrator\Desktop\fnf poc demo\tests\Envelope.Tests\obj\Release\net10.0\ref\Envelope.Tests.dll
