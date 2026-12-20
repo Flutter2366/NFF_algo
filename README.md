@@ -119,3 +119,5 @@ NFF is an **offline** WinUI 3 teaching demo. Enter two messages, follow the plai
 **Build & test**: Install the .NET 10 SDK on Windows 11 x64. The current source restores Windows App SDK 2.7.2 through NuGet; release ZIPs include the runtime versions used at build time. Run `dotnet build NFF.slnx -c Release` and `dotnet run --project tests/Envelope.Tests -c Release`.
 
 **Safety**: offline teaching demo only, with no real subscriptions, services or credentials. The demo token is hidden by default and goes to the system clipboard only when copied. The app does not save or log the token, or display or save the derived key. A tag mismatch aborts with no plaintext (protocol error 619).
+
+**License**: [MIT](LICENSE) © 2026 Flutter2366
