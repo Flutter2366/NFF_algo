@@ -53,7 +53,7 @@ tests/
 
 ## 构建和测试
 
-在 Windows 11 x64 上安装 **[.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)**。当前源码依赖 [Windows App SDK 2.7.0](https://www.nuget.org/packages/Microsoft.WindowsAppSDK/2.7.0)，构建时由 NuGet 还原，无需手动安装。已发布的 ZIP 使用各自打包时的运行时；SDK 升级适用于从当前源码构建的新包。
+在 Windows 11 x64 上安装 **[.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)**。当前源码依赖 [Windows App SDK 2.7.2](https://www.nuget.org/packages/Microsoft.WindowsAppSDK/2.7.2)，构建时由 NuGet 还原，无需手动安装。已发布的 ZIP 使用各自打包时的运行时；SDK 升级适用于从当前源码构建的新包。
 
 在仓库根目录运行：
 
@@ -116,6 +116,6 @@ NFF is an **offline** WinUI 3 teaching demo. Enter two messages, follow the plai
 
 **Try manual open**: Copy one envelope from the wire box (not the combined output of **Copy both**), then use **Show token → Copy token**. Paste both into **Manual open** and click **Try to open**. Change one token character and try again: authentication should fail (619) without showing plaintext.
 
-**Build & test**: Install the .NET 10 SDK on Windows 11 x64. The current source restores Windows App SDK 2.7.0 through NuGet; release ZIPs include the runtime versions used at build time. Run `dotnet build NFF.slnx -c Release` and `dotnet run --project tests/Envelope.Tests -c Release`.
+**Build & test**: Install the .NET 10 SDK on Windows 11 x64. The current source restores Windows App SDK 2.7.2 through NuGet; release ZIPs include the runtime versions used at build time. Run `dotnet build NFF.slnx -c Release` and `dotnet run --project tests/Envelope.Tests -c Release`.
 
 **Safety**: offline teaching demo only, with no real subscriptions, services or credentials. The demo token is hidden by default and goes to the system clipboard only when copied. The app does not save or log the token, or display or save the derived key. A tag mismatch aborts with no plaintext (protocol error 619).
