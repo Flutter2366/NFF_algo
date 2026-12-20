@@ -2,7 +2,7 @@
 
 NFF 是一个**离线** WinUI 3 教学演示：输入两段文本，查看明文与临时 token 两条支线如何汇入 AES-256-GCM，再做双层 Base64 封装，并校验解封结果逐字节一致。界面支持中英双语一键切换。
 
-[English](#english) · [下载最新版](https://github.com/Flutter2366/NFF_algo/releases/latest)
+[English](#english) · [下载最新版](https://github.com/Flutter2366/NFF_algo/releases/latest) · [更新日志](CHANGELOG.md)
 
 ![NFF 中文工作台：信封解封流程和算法说明](docs/screenshot-main.png)
 
@@ -112,7 +112,7 @@ NFF is an **offline** WinUI 3 teaching demo. Enter two messages, follow the plai
 - Replay animation, session timing stats, log export, resizable text boxes, adaptive three/two/one-column layout.
 - Bilingual UI (中文 / English) switchable from About; persisted locally; recorded logs re-render in the active language with timestamps and durations intact.
 
-**Run**: On Windows 11 x64, open the [latest release](https://github.com/Flutter2366/NFF_algo/releases/latest) and download the `-win-x64.zip` archive under **Assets**. Extract it fully and run `Envelope.Demo.exe` from the extracted folder. The archive includes the .NET and Windows App SDK runtimes. Try **Random fill → Seal envelopes → Open & verify**.
+**Run**: On Windows 11 x64, open the [latest release](https://github.com/Flutter2366/NFF_algo/releases/latest) and download the `-win-x64.zip` archive under **Assets**. Extract it fully and run `Envelope.Demo.exe` from the extracted folder. The archive includes the .NET and Windows App SDK runtimes. Try **Random fill → Seal envelopes → Open & verify**. Version history: [CHANGELOG.md](CHANGELOG.md).
 
 **Try manual open**: Copy one envelope from the wire box (not the combined output of **Copy both**), then use **Show token → Copy token**. Paste both into **Manual open** and click **Try to open**. Change one token character and try again: authentication should fail (619) without showing plaintext.
 
