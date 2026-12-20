@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build
+        run: dotnet build NFF.slnx -c Release
+
+      # Envelope.DesktopTests drives real UI via UI Automation and cannot run headless;
+      # only the algorithm test suite runs in CI (non-zero exit code on failure).
+      - name: Run algorithm tests
+        run: dotnet run --project tests/Envelope.Tests -c Release
